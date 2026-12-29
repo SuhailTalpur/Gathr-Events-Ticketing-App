@@ -2,7 +2,7 @@
 
 <div align="center">
 
-<h1>🎟️ Gathr</h1>
+<h1><img src="./public/assets/images/GathrLogo_bc1da227.png" alt="Gathr logo" height="64" /> Gathr</h1>
 
 <h3>Discover it. Ticket it. Scan in. Join the conversation.</h3>
 
@@ -27,7 +27,7 @@
   <a href="https://github.com/YOUR_USERNAME/YOUR_REPO/issues"><b>Report a Bug</b></a>
 </p>
 
-<img src="https://placehold.co/1200x600/ED4400/FFFFFF?text=Gathr+Hero+Screenshot" alt="Gathr hero screenshot placeholder" width="90%" />
+<img src="./public/assets/screenshots/discover.JPG" alt="Gathr hero screenshot placeholder" width="90%" />
 
 </div>
 
@@ -114,35 +114,25 @@ Running an event often means juggling one tool for listings, another for payment
 <table>
   <tr>
     <td width="50%" align="center">
-      <img src="https://placehold.co/800x500/ED4400/FFFFFF?text=Discover" alt="Discover page placeholder" /><br/>
+      <img src="./public/assets/screenshots/discover.JPG alt="Discover page" /><br/>
       <b>Discover</b><br/><sub>Search and filter live events</sub>
     </td>
     <td width="50%" align="center">
-      <img src="https://placehold.co/800x500/1F2937/FFFFFF?text=Event+Detail" alt="Event detail page placeholder" /><br/>
+      <img src="./public/assets/screenshots/eventdetail.JPG" alt="Event detail page" /><br/>
       <b>Event Detail</b><br/><sub>Media, sessions, coupons, and gifting</sub>
     </td>
   </tr>
   <tr>
     <td width="50%" align="center">
-      <img src="https://placehold.co/800x500/1F2937/FFFFFF?text=My+Tickets" alt="My Tickets page placeholder" /><br/>
+      <img src="./public/assets/screenshots/mytickets.JPG" alt="My Tickets page placeholder" /><br/>
       <b>My Tickets</b><br/><sub>Purchased and gifted QR passes</sub>
     </td>
     <td width="50%" align="center">
-      <img src="https://placehold.co/800x500/ED4400/FFFFFF?text=Organizer+Console" alt="Organizer console placeholder" /><br/>
+      <img src="./public/assets/screenshots/organizerconsole.JPG" alt="Organizer console" /><br/>
       <b>Organizer Console</b><br/><sub>Scanner, orders, and team admins</sub>
     </td>
   </tr>
 </table>
-
-<div align="center">
-
-### 🎬 Demo
-
-<a href="YOUR_DEMO_VIDEO_URL">
-  <img src="https://placehold.co/1200x500/111827/FFFFFF?text=Watch+the+Demo" alt="Demo video placeholder" width="90%" />
-</a>
-
-</div>
 
 ---
 
@@ -220,7 +210,6 @@ cp .env.example .env
 npm run dev
 ```
 
-Open **http://localhost:3000**.
 
 > [!TIP]
 > **You can preview without cloud storage.** With no `MONGODB_URI`, data is saved to `./data/gathr-store.json`. With no Cloudinary keys, uploads go to `./uploads`. The local store starts empty, with no sample data.
@@ -505,7 +494,7 @@ Contributions are welcome.
 
 ## 📄 License
 
-`ADD_YOUR_LICENSE_HERE`
+MIT License
 
 ---
 
@@ -513,11 +502,11 @@ Contributions are welcome.
 
 ## 👤 Author
 
-**YOUR NAME**
+**Suhail Talpur**
 
-<a href="https://github.com/YOUR_USERNAME"><img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" /></a>
-<a href="https://www.linkedin.com/in/YOUR_LINKEDIN"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge" alt="LinkedIn" /></a>
-<a href="YOUR_PORTFOLIO_URL"><img src="https://img.shields.io/badge/Portfolio-ED4400?style=for-the-badge" alt="Portfolio" /></a>
+<a href="https://github.com/SuhailTalpur"><img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" /></a>
+<a href="https://www.linkedin.com/in/mir-suhail-talpur/"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge" alt="LinkedIn" /></a>
+<a href="https://www.mirsuhail.site/"><img src="https://img.shields.io/badge/Portfolio-ED4400?style=for-the-badge" alt="Portfolio" /></a>
 
 <br/><br/>
 
