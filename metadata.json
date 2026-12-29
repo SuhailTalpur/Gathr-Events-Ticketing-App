@@ -1,0 +1,6 @@
+{
+  "name": "Gathr",
+  "description": "Discover, host, ticket, gift, and chat inside live events with Gathr.",
+  "requestFramePermissions": ["camera", "geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
