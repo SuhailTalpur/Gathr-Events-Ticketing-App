@@ -2,32 +2,42 @@
 
 <div align="center">
 
-<h1><img src="./public/assets/images/GathrLogo_bc1da227.png" alt="Gathr logo" height="64" /> Gathr</h1>
+  <a href="YOUR_LIVE_DEMO_URL">
+    <img src="./public/assets/images/GathrLogo_bc1da227.png" alt="Gathr logo" width="104" />
+  </a>
 
-<h3>Discover it. Ticket it. Scan in. Join the conversation.</h3>
+  <h1>Gathr</h1>
 
-<p>
-  A full-stack platform for live events: discovery, ticketing, gifting,<br/>
-  QR entry verification, and real-time attendee community.
-</p>
+  <h3><em>Discover it. Ticket it. Scan in. Join the conversation.</em></h3>
 
-<p>
-  <img src="https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React" />
-  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" />
-  <img src="https://img.shields.io/badge/Express-000000?style=for-the-badge&logo=express&logoColor=white" alt="Express" />
-  <img src="https://img.shields.io/badge/MongoDB_Atlas-47A248?style=for-the-badge&logo=mongodb&logoColor=white" alt="MongoDB Atlas" />
-  <img src="https://img.shields.io/badge/Stripe-635BFF?style=for-the-badge&logo=stripe&logoColor=white" alt="Stripe" />
-  <img src="https://img.shields.io/badge/Socket.IO-010101?style=for-the-badge&logo=socketdotio&logoColor=white" alt="Socket.IO" />
-</p>
+  <p>
+    A full-stack platform for live events — unifying <strong>discovery</strong>, <strong>ticketing</strong>, <strong>gifting</strong>,<br/>
+    <strong>QR entry verification</strong>, and <strong>real-time attendee community</strong> in one place.
+  </p>
 
-<p>
-  <a href="YOUR_LIVE_DEMO_URL"><b>Live Demo</b></a> &nbsp;•&nbsp;
-  <a href="#-getting-started"><b>Quick Start</b></a> &nbsp;•&nbsp;
-  <a href="#-api-reference"><b>API Reference</b></a> &nbsp;•&nbsp;
-  <a href="https://github.com/YOUR_USERNAME/YOUR_REPO/issues"><b>Report a Bug</b></a>
-</p>
+  <p>
+    <img src="https://img.shields.io/badge/Status-Active-FF9500?style=for-the-badge&labelColor=141414" alt="Status" />
+    <img src="https://img.shields.io/badge/Accent-%23ED4400-ED4400?style=for-the-badge&labelColor=141414" alt="Brand Accent" />
+    <img src="https://img.shields.io/badge/React-141414?style=for-the-badge&logo=react&logoColor=FF9500" alt="React" />
+    <img src="https://img.shields.io/badge/TypeScript-141414?style=for-the-badge&logo=typescript&logoColor=FF7A00" alt="TypeScript" />
+    <img src="https://img.shields.io/badge/Express-141414?style=for-the-badge&logo=express&logoColor=FF6200" alt="Express" />
+    <img src="https://img.shields.io/badge/MongoDB-141414?style=for-the-badge&logo=mongodb&logoColor=FF4D00" alt="MongoDB" />
+    <img src="https://img.shields.io/badge/Socket.IO-141414?style=for-the-badge&logo=socketdotio&logoColor=E64600" alt="Socket.IO" />
+  </p>
 
-<img src="./public/assets/screenshots/discover.JPG" alt="Gathr hero screenshot placeholder" width="90%" />
+  <p>
+    <a href="YOUR_LIVE_DEMO_URL"><b>🚀 Live Demo</b></a> &nbsp;•&nbsp;
+    <a href="#-features"><b>✨ Features</b></a> &nbsp;•&nbsp;
+    <a href="#-getting-started"><b>⚡ Quick Start</b></a> &nbsp;•&nbsp;
+    <a href="#-api-reference"><b>📡 API Reference</b></a> &nbsp;•&nbsp;
+    <a href="https://github.com/YOUR_USERNAME/YOUR_REPO/issues"><b>🐛 Report a Bug</b></a>
+  </p>
+
+  <img src="https://capsule-render.vercel.app/api?type=rect&color=gradient&customColorList=11,12,13&height=3" width="100%" alt="Amber to orange gradient divider" />
+
+  <br/>
+
+  <img src="./public/assets/screenshots/discover.JPG" alt="Gathr Discover hero preview" width="92%" />
 
 </div>
 
@@ -35,17 +45,25 @@
 
 ## 🎯 Overview
 
-Running an event often means juggling one tool for listings, another for payments, a spreadsheet at the door, and a group chat somewhere else. **Gathr brings the whole journey into one app.**
+Running an event often means juggling one tool for listings, another for payments, a spreadsheet at the door, and a group chat somewhere else. **Gathr brings the entire event lifecycle into a single full-stack experience.**
 
 <table>
-  <tr>
-    <th width="50%">For attendees</th>
-    <th width="50%">For organizers</th>
-  </tr>
-  <tr>
-    <td valign="top">Find events by place, category, or distance. Buy or gift tickets, keep QR passes in one place, and chat with the crowd after check-in.</td>
-    <td valign="top">Publish rich event pages, sell or give away tickets, design the pass, scan guests in, and manage orders with a team.</td>
-  </tr>
+  <thead>
+    <tr>
+      <th width="50%">🎟️ For Attendees</th>
+      <th width="50%">🎪 For Organizers</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td valign="top">
+        Discover events by location, category, or distance, buy or gift passes, store QR tickets in one wallet, and join real-time crowd chat once checked in.
+      </td>
+      <td valign="top">
+        Publish rich event pages, sell or give away tickets, customize passes, scan guests at the door, manage orders, and collaborate with team admins.
+      </td>
+    </tr>
+  </tbody>
 </table>
 
 ---
@@ -54,82 +72,88 @@ Running an event often means juggling one tool for listings, another for payment
 
 <table>
   <tr>
-    <td width="33%" valign="top">
-      <h3>🧭 Discovery</h3>
-      Filter by country, city, category, trending, sponsored, or keyword. <b>Near Me</b> uses browser geolocation and Haversine distance.
+    <td width="33.33%" valign="top">
+      <h4>🧭 Smart Discovery</h4>
+      Filter events by country, city, category, trending, sponsored, or keyword. <b>Near Me</b> combines browser geolocation with Haversine distance.
     </td>
-    <td width="33%" valign="top">
-      <h3>🎪 Event Pages</h3>
-      Image and video carousel, venue details, multi-session schedules, host branding, and optional availability display.
+    <td width="33.33%" valign="top">
+      <h4>🎪 Rich Event Pages</h4>
+      Image and video carousels, venue details, multi-session schedules, host branding, and optional ticket availability visibility.
     </td>
-    <td width="33%" valign="top">
-      <h3>💳 Checkout</h3>
-      Stripe Checkout with coupon math and signed webhooks. Free and fully discounted orders issue passes instantly.
-    </td>
-  </tr>
-  <tr>
-    <td width="33%" valign="top">
-      <h3>🎁 Gifting</h3>
-      Send tickets by email with a personal message. Gifted passes are claimed when the recipient registers with that email.
-    </td>
-    <td width="33%" valign="top">
-      <h3>📲 QR Entry</h3>
-      Camera scanning or manual code check-in. A used ticket is marked <code>entered</code> and cannot be reused.
-    </td>
-    <td width="33%" valign="top">
-      <h3>💬 Live Community</h3>
-      Group chat with presence and typing indicators, unlocked for attendees once they are scanned in.
+    <td width="33.33%" valign="top">
+      <h4>💳 Stripe Checkout</h4>
+      Checkout flows with coupon calculations and signed webhooks. Free and 100%-discounted orders issue passes immediately.
     </td>
   </tr>
   <tr>
-    <td width="33%" valign="top">
-      <h3>🎨 Ticket Customizer</h3>
-      Live preview of backgrounds, colors, QR styling, layouts, and tier labels.
+    <td width="33.33%" valign="top">
+      <h4>🎁 Ticket Gifting</h4>
+      Send tickets via email with a personal note. Gifted passes are automatically claimed when the recipient signs up with that address.
     </td>
-    <td width="33%" valign="top">
-      <h3>📊 Organizer Console</h3>
-      Orders, buyers, gift attribution, check-in times, payment status, and team admins.
+    <td width="33.33%" valign="top">
+      <h4>📲 QR Door Entry</h4>
+      Live camera scanning or manual code check-in. Scanned tickets transition to <code>entered</code> and block duplicate reuse.
     </td>
-    <td width="33%" valign="top">
-      <h3>🌗 Dual Theme</h3>
-      Crisp light mode and deep obsidian dark mode with a signature <code>#ED4400</code> accent.
+    <td width="33.33%" valign="top">
+      <h4>💬 Live Event Chat</h4>
+      Real-time room chat with presence and typing indicators, unlocked for checked-in attendees and event admins.
+    </td>
+  </tr>
+  <tr>
+    <td width="33.33%" valign="top">
+      <h4>🎨 Pass Customizer</h4>
+      Live visual preview for backgrounds, colors, QR styling, layouts, and tier labels.
+    </td>
+    <td width="33.33%" valign="top">
+      <h4>📊 Organizer Console</h4>
+      Track orders, buyers, gift attribution, check-in timestamps, payment states, and team permissions.
+    </td>
+    <td width="33.33%" valign="top">
+      <h4>🌗 Dual Theme</h4>
+      Clean light surfaces and deep obsidian dark mode anchored by Gathr's signature <code>#ED4400</code> accent.
     </td>
   </tr>
 </table>
 
-### 🔐 Built-in safeguards
+<details>
+<summary><b>🔐 Built-In Security & Safeguards</b></summary>
+<br/>
 
-- Scrypt password hashing and JWT sessions with an `HttpOnly` cookie
-- Google OAuth with single-use, browser-bound CSRF state
-- Strict `Origin` verification on logout
-- Signature-verified Stripe webhooks
-- Authenticated Socket.IO handshake and room-level access checks
+- **Password & Session Security:** Scrypt password hashing paired with JWT sessions stored in `HttpOnly` cookies
+- **OAuth Protection:** Google OAuth flow protected with single-use, browser-bound CSRF state
+- **Logout Hardening:** Strict `Origin` verification on session teardown
+- **Payment Integrity:** Cryptographically verified Stripe webhook signatures
+- **Realtime Access Control:** Authenticated Socket.IO handshakes and room-level authorization checks
+
+</details>
 
 ---
 
 ## 📸 Preview
 
-<!-- Replace each placeholder URL with your own image, e.g. docs/screenshots/discover.png -->
-
 <table>
   <tr>
     <td width="50%" align="center">
-      <img src="./public/assets/screenshots/discover.JPG alt="Discover page" /><br/>
-      <b>Discover</b><br/><sub>Search and filter live events</sub>
+      <img src="./public/assets/screenshots/discover.JPG" alt="Gathr Discover page" width="100%" /><br/>
+      <b>Discover</b><br/>
+      <sub>Search, tabs, and location filtering</sub>
     </td>
     <td width="50%" align="center">
-      <img src="./public/assets/screenshots/eventdetail.JPG" alt="Event detail page" /><br/>
-      <b>Event Detail</b><br/><sub>Media, sessions, coupons, and gifting</sub>
+      <img src="./public/assets/screenshots/eventdetail.JPG" alt="Gathr Event detail page" width="100%" /><br/>
+      <b>Event Detail</b><br/>
+      <sub>Media gallery, sessions, coupons, and gifting</sub>
     </td>
   </tr>
   <tr>
     <td width="50%" align="center">
-      <img src="./public/assets/screenshots/mytickets.JPG" alt="My Tickets page placeholder" /><br/>
-      <b>My Tickets</b><br/><sub>Purchased and gifted QR passes</sub>
+      <img src="./public/assets/screenshots/mytickets.JPG" alt="Gathr My Tickets page" width="100%" /><br/>
+      <b>My Tickets</b><br/>
+      <sub>Purchased and claimed gift QR passes</sub>
     </td>
     <td width="50%" align="center">
-      <img src="./public/assets/screenshots/organizerconsole.JPG" alt="Organizer console" /><br/>
-      <b>Organizer Console</b><br/><sub>Scanner, orders, and team admins</sub>
+      <img src="./public/assets/screenshots/organizerconsole.JPG" alt="Gathr Organizer console" width="100%" /><br/>
+      <b>Organizer Console</b><br/>
+      <sub>QR scanner, order insights, and team admins</sub>
     </td>
   </tr>
 </table>
@@ -140,73 +164,73 @@ Running an event often means juggling one tool for listings, another for payment
 
 <table>
   <tr>
-    <td><b>Frontend</b></td>
+    <td width="22%"><b>Frontend</b></td>
     <td>
-      <img src="https://img.shields.io/badge/React-20232A?logo=react&logoColor=61DAFB" alt="React" />
-      <img src="https://img.shields.io/badge/Vite-646CFF?logo=vite&logoColor=white" alt="Vite" />
-      <img src="https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white" alt="TypeScript" />
-      <img src="https://img.shields.io/badge/Tailwind_CSS-0F172A?logo=tailwindcss&logoColor=38BDF8" alt="Tailwind CSS" />
-      <img src="https://img.shields.io/badge/Zustand-443E38" alt="Zustand" />
-      <img src="https://img.shields.io/badge/Axios-5A29E4?logo=axios&logoColor=white" alt="Axios" />
+      <img src="https://img.shields.io/badge/React-141414?style=flat-square&logo=react&logoColor=FF9500" alt="React" />
+      <img src="https://img.shields.io/badge/Vite-141414?style=flat-square&logo=vite&logoColor=FF8500" alt="Vite" />
+      <img src="https://img.shields.io/badge/TypeScript-141414?style=flat-square&logo=typescript&logoColor=FF7500" alt="TypeScript" />
+      <img src="https://img.shields.io/badge/Tailwind_CSS-141414?style=flat-square&logo=tailwindcss&logoColor=FF6500" alt="Tailwind CSS" />
+      <img src="https://img.shields.io/badge/Zustand-141414?style=flat-square&logoColor=FF5500" alt="Zustand" />
+      <img src="https://img.shields.io/badge/Axios-141414?style=flat-square&logo=axios&logoColor=ED4400" alt="Axios" />
     </td>
   </tr>
   <tr>
-    <td><b>Backend</b></td>
+    <td><b>Backend & Realtime</b></td>
     <td>
-      <img src="https://img.shields.io/badge/Node.js-339933?logo=nodedotjs&logoColor=white" alt="Node.js" />
-      <img src="https://img.shields.io/badge/Express-000000?logo=express&logoColor=white" alt="Express" />
-      <img src="https://img.shields.io/badge/Socket.IO-010101?logo=socketdotio&logoColor=white" alt="Socket.IO" />
+      <img src="https://img.shields.io/badge/Node.js-141414?style=flat-square&logo=nodedotjs&logoColor=FF9500" alt="Node.js" />
+      <img src="https://img.shields.io/badge/Express-141414?style=flat-square&logo=express&logoColor=FF6B00" alt="Express" />
+      <img src="https://img.shields.io/badge/Socket.IO-141414?style=flat-square&logo=socketdotio&logoColor=ED4400" alt="Socket.IO" />
     </td>
   </tr>
   <tr>
     <td><b>Data & Media</b></td>
     <td>
-      <img src="https://img.shields.io/badge/MongoDB_Atlas-47A248?logo=mongodb&logoColor=white" alt="MongoDB Atlas" />
-      <img src="https://img.shields.io/badge/Mongoose-880000?logo=mongoose&logoColor=white" alt="Mongoose" />
-      <img src="https://img.shields.io/badge/Cloudinary-3448C5?logo=cloudinary&logoColor=white" alt="Cloudinary" />
+      <img src="https://img.shields.io/badge/MongoDB_Atlas-141414?style=flat-square&logo=mongodb&logoColor=FF9500" alt="MongoDB Atlas" />
+      <img src="https://img.shields.io/badge/Mongoose-141414?style=flat-square&logo=mongoose&logoColor=FF6B00" alt="Mongoose" />
+      <img src="https://img.shields.io/badge/Cloudinary-141414?style=flat-square&logo=cloudinary&logoColor=ED4400" alt="Cloudinary" />
     </td>
   </tr>
   <tr>
-    <td><b>Services & Auth</b></td>
+    <td><b>Payments, Auth & Mail</b></td>
     <td>
-      <img src="https://img.shields.io/badge/Stripe-635BFF?logo=stripe&logoColor=white" alt="Stripe" />
-      <img src="https://img.shields.io/badge/Google_OAuth_2.0-4285F4?logo=google&logoColor=white" alt="Google OAuth 2.0" />
-      <img src="https://img.shields.io/badge/JWT-000000?logo=jsonwebtokens&logoColor=white" alt="JWT" />
-      <img src="https://img.shields.io/badge/Nodemailer-22B573" alt="Nodemailer" />
+      <img src="https://img.shields.io/badge/Stripe-141414?style=flat-square&logo=stripe&logoColor=FF9500" alt="Stripe" />
+      <img src="https://img.shields.io/badge/Google_OAuth_2.0-141414?style=flat-square&logo=google&logoColor=FF7A00" alt="Google OAuth 2.0" />
+      <img src="https://img.shields.io/badge/JWT-141414?style=flat-square&logo=jsonwebtokens&logoColor=FF5C00" alt="JWT" />
+      <img src="https://img.shields.io/badge/Nodemailer-141414?style=flat-square&logoColor=ED4400" alt="Nodemailer" />
     </td>
   </tr>
   <tr>
-    <td><b>QR</b></td>
+    <td><b>QR Tooling</b></td>
     <td>
-      <img src="https://img.shields.io/badge/qrcode-generator-ED4400" alt="qrcode" />
-      <img src="https://img.shields.io/badge/html5--qrcode-scanner-ED4400" alt="html5-qrcode" />
+      <img src="https://img.shields.io/badge/qrcode-141414?style=flat-square&logoColor=FF9500" alt="qrcode" />
+      <img src="https://img.shields.io/badge/html5--qrcode-141414?style=flat-square&logoColor=ED4400" alt="html5-qrcode" />
     </td>
   </tr>
 </table>
 
 ---
 
-## 🚀 Getting Started
+## ⚡ Getting Started
 
 ### Prerequisites
 
-- [Node.js](https://nodejs.org/) and npm
-- Optional: MongoDB Atlas, Stripe, Cloudinary, Google Cloud, and SMTP accounts
+- **[Node.js](https://nodejs.org/)** and `npm`
+- **Optional external services:** MongoDB Atlas, Stripe, Cloudinary, Google Cloud OAuth, and an SMTP provider
 
-### Installation
+### Quick Setup
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/YOUR_USERNAME/YOUR_REPO.git
+git clone [https://github.com/YOUR_USERNAME/YOUR_REPO.git](https://github.com/YOUR_USERNAME/YOUR_REPO.git)
 cd YOUR_REPO
 
 # 2. Install dependencies
 npm install
 
-# 3. Create your environment file
+# 3. Create your local environment configuration
 cp .env.example .env
 
-# 4. Start Express, Socket.IO, and Vite
+# 4. Launch Express, Socket.IO, and Vite
 npm run dev
 ```
 
