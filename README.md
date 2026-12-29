@@ -2,13 +2,7 @@
 
 <div align="center">
 
-  <a href="YOUR_LIVE_DEMO_URL">
-    <img src="./public/assets/images/GathrLogo_bc1da227.png" alt="Gathr logo" width="104" />
-  </a>
-
-  <h1>Gathr</h1>
-
-  <h3><em>Discover it. Ticket it. Scan in. Join the conversation.</em></h3>
+  <img src="./public/assets/screenshots/header.png" alt="Gathr Discover Header" width="100%" />
 
   <p>
     A full-stack platform for live events — unifying <strong>discovery</strong>, <strong>ticketing</strong>, <strong>gifting</strong>,<br/>
