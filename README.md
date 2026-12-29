@@ -1,207 +1,244 @@
-# Gathr — Live Events & Ticketing Platform
+<a id="top"></a>
 
-Gathr is a full-stack event discovery, ticketing, gifting, QR entry verification, and real-time attendee community platform built with React, Vite, Tailwind CSS, Express, MongoDB Atlas, Socket.IO, Cloudinary, Stripe, and JWT + Google OAuth 2.0.
+<div align="center">
+
+<h1>🎟️ Gathr</h1>
+
+<h3>Discover it. Ticket it. Scan in. Join the conversation.</h3>
+
+<p>
+  A full-stack platform for live events: discovery, ticketing, gifting,<br/>
+  QR entry verification, and real-time attendee community.
+</p>
+
+<p>
+  <img src="https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React" />
+  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/Express-000000?style=for-the-badge&logo=express&logoColor=white" alt="Express" />
+  <img src="https://img.shields.io/badge/MongoDB_Atlas-47A248?style=for-the-badge&logo=mongodb&logoColor=white" alt="MongoDB Atlas" />
+  <img src="https://img.shields.io/badge/Stripe-635BFF?style=for-the-badge&logo=stripe&logoColor=white" alt="Stripe" />
+  <img src="https://img.shields.io/badge/Socket.IO-010101?style=for-the-badge&logo=socketdotio&logoColor=white" alt="Socket.IO" />
+</p>
+
+<p>
+  <a href="YOUR_LIVE_DEMO_URL"><b>Live Demo</b></a> &nbsp;•&nbsp;
+  <a href="#-getting-started"><b>Quick Start</b></a> &nbsp;•&nbsp;
+  <a href="#-api-reference"><b>API Reference</b></a> &nbsp;•&nbsp;
+  <a href="https://github.com/YOUR_USERNAME/YOUR_REPO/issues"><b>Report a Bug</b></a>
+</p>
+
+<img src="https://placehold.co/1200x600/ED4400/FFFFFF?text=Gathr+Hero+Screenshot" alt="Gathr hero screenshot placeholder" width="90%" />
+
+</div>
 
 ---
 
-## Architecture Diagram
+## 🎯 Overview
 
-```mermaid
-flowchart TB
-  subgraph Client["React + Vite + Tailwind CSS + Zustand"]
-    UI["Pages: Discover / Event Detail / Checkout / My Tickets / My Events"]
-    QR["QR Generator (qrcode) & Camera Scanner (html5-qrcode)"]
-    ChatUI["Real-Time Group Chat UI"]
-    Axios["Axios API Client (In-Memory Bearer JWT + Cookies)"]
-    SockClient["Socket.IO Client"]
-  end
+Running an event often means juggling one tool for listings, another for payments, a spreadsheet at the door, and a group chat somewhere else. **Gathr brings the whole journey into one app.**
 
-  subgraph Server["Node.js + Express + Socket.IO (Port 3000)"]
-    REST["REST API (/api/*)"]
-    OAuth["Google OAuth Callback (/auth/callback)"]
-    Webhook["Stripe Raw-Body Webhook (/api/stripe/webhook)"]
-    SockSrv["Socket.IO Server (Room Auth + Presence)"]
-    OrderSvc["Order Fulfillment & Gift Email Service"]
-  end
+<table>
+  <tr>
+    <th width="50%">For attendees</th>
+    <th width="50%">For organizers</th>
+  </tr>
+  <tr>
+    <td valign="top">Find events by place, category, or distance. Buy or gift tickets, keep QR passes in one place, and chat with the crowd after check-in.</td>
+    <td valign="top">Publish rich event pages, sell or give away tickets, design the pass, scan guests in, and manage orders with a team.</td>
+  </tr>
+</table>
 
-  subgraph External["Cloud Services & Storage"]
-    Mongo["MongoDB Atlas (Mongoose)"]
-    Stripe["Stripe Checkout & Webhooks"]
-    Cloud["Cloudinary (Images & Videos)"]
-    Google["Google OAuth 2.0"]
-    SMTP["SMTP Mailer (Nodemailer)"]
-  end
+---
 
-  UI --> Axios --> REST
-  UI --> QR
-  ChatUI --> SockClient <--> SockSrv
-  REST --> Mongo
-  REST --> Stripe
-  REST --> Cloud
-  REST --> OrderSvc --> SMTP
-  Stripe --> Webhook --> OrderSvc
-  OAuth <--> Google
-  SockSrv --> Mongo
+## ✨ Features
+
+<table>
+  <tr>
+    <td width="33%" valign="top">
+      <h3>🧭 Discovery</h3>
+      Filter by country, city, category, trending, sponsored, or keyword. <b>Near Me</b> uses browser geolocation and Haversine distance.
+    </td>
+    <td width="33%" valign="top">
+      <h3>🎪 Event Pages</h3>
+      Image and video carousel, venue details, multi-session schedules, host branding, and optional availability display.
+    </td>
+    <td width="33%" valign="top">
+      <h3>💳 Checkout</h3>
+      Stripe Checkout with coupon math and signed webhooks. Free and fully discounted orders issue passes instantly.
+    </td>
+  </tr>
+  <tr>
+    <td width="33%" valign="top">
+      <h3>🎁 Gifting</h3>
+      Send tickets by email with a personal message. Gifted passes are claimed when the recipient registers with that email.
+    </td>
+    <td width="33%" valign="top">
+      <h3>📲 QR Entry</h3>
+      Camera scanning or manual code check-in. A used ticket is marked <code>entered</code> and cannot be reused.
+    </td>
+    <td width="33%" valign="top">
+      <h3>💬 Live Community</h3>
+      Group chat with presence and typing indicators, unlocked for attendees once they are scanned in.
+    </td>
+  </tr>
+  <tr>
+    <td width="33%" valign="top">
+      <h3>🎨 Ticket Customizer</h3>
+      Live preview of backgrounds, colors, QR styling, layouts, and tier labels.
+    </td>
+    <td width="33%" valign="top">
+      <h3>📊 Organizer Console</h3>
+      Orders, buyers, gift attribution, check-in times, payment status, and team admins.
+    </td>
+    <td width="33%" valign="top">
+      <h3>🌗 Dual Theme</h3>
+      Crisp light mode and deep obsidian dark mode with a signature <code>#ED4400</code> accent.
+    </td>
+  </tr>
+</table>
+
+### 🔐 Built-in safeguards
+
+- Scrypt password hashing and JWT sessions with an `HttpOnly` cookie
+- Google OAuth with single-use, browser-bound CSRF state
+- Strict `Origin` verification on logout
+- Signature-verified Stripe webhooks
+- Authenticated Socket.IO handshake and room-level access checks
+
+---
+
+## 📸 Preview
+
+<!-- Replace each placeholder URL with your own image, e.g. docs/screenshots/discover.png -->
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="https://placehold.co/800x500/ED4400/FFFFFF?text=Discover" alt="Discover page placeholder" /><br/>
+      <b>Discover</b><br/><sub>Search and filter live events</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="https://placehold.co/800x500/1F2937/FFFFFF?text=Event+Detail" alt="Event detail page placeholder" /><br/>
+      <b>Event Detail</b><br/><sub>Media, sessions, coupons, and gifting</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="https://placehold.co/800x500/1F2937/FFFFFF?text=My+Tickets" alt="My Tickets page placeholder" /><br/>
+      <b>My Tickets</b><br/><sub>Purchased and gifted QR passes</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="https://placehold.co/800x500/ED4400/FFFFFF?text=Organizer+Console" alt="Organizer console placeholder" /><br/>
+      <b>Organizer Console</b><br/><sub>Scanner, orders, and team admins</sub>
+    </td>
+  </tr>
+</table>
+
+<div align="center">
+
+### 🎬 Demo
+
+<a href="YOUR_DEMO_VIDEO_URL">
+  <img src="https://placehold.co/1200x500/111827/FFFFFF?text=Watch+the+Demo" alt="Demo video placeholder" width="90%" />
+</a>
+
+</div>
+
+---
+
+## 🧰 Tech Stack
+
+<table>
+  <tr>
+    <td><b>Frontend</b></td>
+    <td>
+      <img src="https://img.shields.io/badge/React-20232A?logo=react&logoColor=61DAFB" alt="React" />
+      <img src="https://img.shields.io/badge/Vite-646CFF?logo=vite&logoColor=white" alt="Vite" />
+      <img src="https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white" alt="TypeScript" />
+      <img src="https://img.shields.io/badge/Tailwind_CSS-0F172A?logo=tailwindcss&logoColor=38BDF8" alt="Tailwind CSS" />
+      <img src="https://img.shields.io/badge/Zustand-443E38" alt="Zustand" />
+      <img src="https://img.shields.io/badge/Axios-5A29E4?logo=axios&logoColor=white" alt="Axios" />
+    </td>
+  </tr>
+  <tr>
+    <td><b>Backend</b></td>
+    <td>
+      <img src="https://img.shields.io/badge/Node.js-339933?logo=nodedotjs&logoColor=white" alt="Node.js" />
+      <img src="https://img.shields.io/badge/Express-000000?logo=express&logoColor=white" alt="Express" />
+      <img src="https://img.shields.io/badge/Socket.IO-010101?logo=socketdotio&logoColor=white" alt="Socket.IO" />
+    </td>
+  </tr>
+  <tr>
+    <td><b>Data & Media</b></td>
+    <td>
+      <img src="https://img.shields.io/badge/MongoDB_Atlas-47A248?logo=mongodb&logoColor=white" alt="MongoDB Atlas" />
+      <img src="https://img.shields.io/badge/Mongoose-880000?logo=mongoose&logoColor=white" alt="Mongoose" />
+      <img src="https://img.shields.io/badge/Cloudinary-3448C5?logo=cloudinary&logoColor=white" alt="Cloudinary" />
+    </td>
+  </tr>
+  <tr>
+    <td><b>Services & Auth</b></td>
+    <td>
+      <img src="https://img.shields.io/badge/Stripe-635BFF?logo=stripe&logoColor=white" alt="Stripe" />
+      <img src="https://img.shields.io/badge/Google_OAuth_2.0-4285F4?logo=google&logoColor=white" alt="Google OAuth 2.0" />
+      <img src="https://img.shields.io/badge/JWT-000000?logo=jsonwebtokens&logoColor=white" alt="JWT" />
+      <img src="https://img.shields.io/badge/Nodemailer-22B573" alt="Nodemailer" />
+    </td>
+  </tr>
+  <tr>
+    <td><b>QR</b></td>
+    <td>
+      <img src="https://img.shields.io/badge/qrcode-generator-ED4400" alt="qrcode" />
+      <img src="https://img.shields.io/badge/html5--qrcode-scanner-ED4400" alt="html5-qrcode" />
+    </td>
+  </tr>
+</table>
+
+---
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- [Node.js](https://nodejs.org/) and npm
+- Optional: MongoDB Atlas, Stripe, Cloudinary, Google Cloud, and SMTP accounts
+
+### Installation
+
+```bash
+# 1. Clone the repository
+git clone https://github.com/YOUR_USERNAME/YOUR_REPO.git
+cd YOUR_REPO
+
+# 2. Install dependencies
+npm install
+
+# 3. Create your environment file
+cp .env.example .env
+
+# 4. Start Express, Socket.IO, and Vite
+npm run dev
 ```
 
-> **Note for local preview**: When `MONGODB_URI` or `CLOUDINARY_*` environment variables are not set, the server persists data cleanly in an empty local JSON store (`./data/gathr-store.json`) and confines uploaded media to `./uploads` without any sample data.
+Open **http://localhost:3000**.
+
+> [!TIP]
+> **You can preview without cloud storage.** With no `MONGODB_URI`, data is saved to `./data/gathr-store.json`. With no Cloudinary keys, uploads go to `./uploads`. The local store starts empty, with no sample data.
+
+### Scripts
+
+| Command | What it does |
+| :--- | :--- |
+| `npm run dev` | Starts the development server on port `3000` |
+| `npm run build` | Builds the production frontend into `dist/` |
+| `npm run lint` | Runs TypeScript type checks |
 
 ---
 
-## Core Features
-
-- **Discovery Homepage**: Filter events by **Country**, **City**, **Category**, **Trending**, **Near Me** (browser Geolocation + Haversine distance), **Sponsored**, and keyword search.
-- **Rich Event Detail Page**: Image & video carousel, venue details, multi-session schedules, host logo and company name, ticket availability (toggleable by host), **Coupon Code** validation, **Buy Ticket**, and **Gift Ticket via Email**.
-- **Stripe Checkout Flow**: Dedicated React checkout page, coupon discount math, Stripe Checkout Sessions, signed webhook handler, and dedicated **Success** (`/checkout/success`) and **Cancel/Failure** (`/checkout/cancel`) pages. Free events and 100% coupons issue QR passes immediately.
-- **My Tickets**: View purchased passes and tickets gifted by someone (displaying gifter name and message), plus real-time **Group Chat** unlocked once the ticket is scanned at the door.
-- **My Events & Organizer Console**:
-  - **Create / Edit Event**: Cover image, gallery images & videos, multiple dates/times, host branding, pricing or free entry, optional capacity limit with show/hide toggle, coupon codes, and live **Ticket Customizer** (background image, primary/accent/text colors, QR dot & background colors, layout styles, tier label).
-  - **Entry Scanner**: Camera QR scanning via `html5-qrcode` + manual ticket code check-in. Immediately marks tickets as `entered` to block reuse and broadcasts live updates to all event admins via Socket.IO.
-  - **Ticket Buyers & Orders**: Real-time table of issued passes, direct vs. gift attribution, check-in timestamps, and order payment status.
-  - **Event Admins**: Add or remove team admins by email.
-- **Dual Theme**: Crisp white Light Mode and deep obsidian Dark Mode with `#ED4400` primary accent and `Turquoise BC` wordmark typography.
-
----
-
-## REST API Documentation
-
-Base URL: `/api`
-
-### Configuration
-| Method | Endpoint | Auth | Description |
-| :--- | :--- | :--- | :--- |
-| `GET` | `/config` | Public | Returns boolean feature availability (`stripeEnabled`, `googleOAuthEnabled`, `cloudinaryEnabled`, `mongoEnabled`, `smtpEnabled`). |
-
-### Authentication
-| Method | Endpoint | Auth | Description |
-| :--- | :--- | :--- | :--- |
-| `POST` | `/auth/register` | Public | Create user account (`{ name, email, password }`). Scrypt-hashes password, claims any gifted tickets matching email, returns `{ token, user }`. |
-| `POST` | `/auth/login` | Public | Authenticate with `{ email, password }`. Returns `{ token, user }`. |
-| `GET` | `/auth/me` | Optional | Restores session from `Bearer` token or `gathr_session` HttpOnly cookie. |
-| `POST` | `/auth/logout` | Cookie/Origin | Clears `gathr_session` cookie. Enforces strict `Origin` verification. |
-| `GET` | `/auth/google/url` | Public | Generates single-use CSRF `state`, sets browser-bound `oauth_state_nonce` cookie, returns Google authorization URL. |
-| `GET` | `/auth/callback` | Public | Handles Google OAuth callback (also registered at `/auth/callback/`), exchanges code, creates/updates user, posts `OAUTH_AUTH_SUCCESS` via `postMessage`. |
-
-### Uploads
-| Method | Endpoint | Auth | Description |
-| :--- | :--- | :--- | :--- |
-| `POST` | `/uploads` | Required | Multipart upload (`file`). Streams to Cloudinary when configured; falls back to confined `./uploads` directory. Supports JPG, PNG, WebP, GIF, MP4, WebM, MOV up to 40 MB. |
-
-### Events
-| Method | Endpoint | Auth | Description |
-| :--- | :--- | :--- | :--- |
-| `GET` | `/events` | Public | List/filter events. Query params: `q`, `country`, `city`, `category`, `tab` (`all`, `trending`, `nearme`, `sponsored`), `lat`, `lng`. Returns `{ events, facets }`. |
-| `GET` | `/events/mine` | Required | List events created by or administered by the current user. |
-| `GET` | `/events/:id` | Optional | Fetch full event detail (increments view count; includes private fields like `coupons` and `adminEmails` for admins). |
-| `POST` | `/events` | Required | Create a new event. |
-| `PUT` | `/events/:id` | Admin | Update an existing event. |
-| `DELETE` | `/events/:id` | Creator | Delete an event. |
-| `POST` | `/events/:id/admins` | Admin | Add admin email (`{ email }`). |
-| `DELETE` | `/events/:id/admins` | Creator | Remove admin email (`{ email }`). |
-| `GET` | `/events/:id/buyers` | Admin | Returns `{ orders, tickets, summary }` for the organizer dashboard. |
-| `POST` | `/events/:id/validate-coupon` | Public | Validate coupon (`{ code, quantity }`). Returns discount math. |
-| `POST` | `/events/:id/scan` | Admin | Verify & admit ticket (`{ code }`). Marks `status: 'entered'`, blocks reuse (`409`), and emits `ticket:scanned`. |
-
-### Orders, Payments & Tickets
-| Method | Endpoint | Auth | Description |
-| :--- | :--- | :--- | :--- |
-| `POST` | `/orders/checkout` | Required | Creates an order for purchase or email gift. Completes immediately for free/`$0` orders, or returns Stripe Checkout `checkoutUrl`. |
-| `GET` | `/orders/verify` | Required | Verifies order status by `session_id` or `order_id` and returns issued tickets. |
-| `POST` | `/orders/:id/cancel` | Required | Marks a pending order as `canceled`. |
-| `POST` | `/stripe/webhook` | Stripe Sig | Raw-body webhook handling `checkout.session.completed`, `checkout.session.expired`, and `payment_intent.payment_failed`. |
-| `GET` | `/tickets/mine` | Required | Returns `{ tickets, giftedSent }` enriched with event metadata and `canChat` permission. |
-| `GET` | `/chat/:eventId/messages` | Entered/Admin | Fetch persisted chat message history for an event. |
-
----
-
-## Database Schema Documentation (MongoDB Atlas)
-
-Implemented in `server/db/mongoModels.ts`:
-
-### `users`
-- `_id: String` (prefixed `usr_`)
-- `name: String` (required)
-- `email: String` (unique, lowercase, indexed)
-- `passwordHash?: String` (`salt:scryptHex`)
-- `avatarUrl?: String`
-- `googleId?: String` (sparse index)
-- `provider: 'local' | 'google'`
-- `createdAt: String` (ISO timestamp)
-
-### `events`
-- `_id: String` (prefixed `evt_`)
-- `creatorId: String` (indexed)
-- `adminEmails: String[]`, `adminIds: String[]` (indexed)
-- `title`, `description`, `category` (indexed), `country` (indexed), `city` (indexed), `venueName`, `venueAddress`
-- `latitude?: Number`, `longitude?: Number`
-- `sessions: [{ id, date, startTime, endTime?, label? }]`
-- `coverImageUrl: String`, `media: [{ id, url, type: 'image' | 'video', caption? }]`
-- `hostCompanyName: String`, `hostLogoUrl?: String`
-- `isFree: Boolean`, `price: Number`, `currency: String`
-- `totalCapacity: Number | null`, `soldCount: Number`, `showAvailability: Boolean`
-- `isSponsored: Boolean` (indexed), `isTrending: Boolean` (indexed), `viewsCount: Number`
-- `coupons: [{ code, discountType, discountValue, maxUses?, usedCount, active, expiresAt? }]`
-- `ticketStyle: { backgroundImageUrl?, primaryColor, accentColor, textColor, qrForeground, qrBackground, layoutStyle, showSeatOrTier, tierLabel, customFooterNote? }`
-- `createdAt`, `updatedAt`
-
-### `orders`
-- `_id: String` (prefixed `ord_`)
-- `eventId`, `buyerId` (indexed), `buyerName`, `buyerEmail`
-- `quantity: Number`, `isGift: Boolean`, `recipientEmail?`, `recipientName?`, `giftMessage?`
-- `sessionId?`, `couponCode?`, `unitPrice`, `discountAmount`, `totalAmount`, `currency`
-- `status: 'pending' | 'paid' | 'failed' | 'canceled' | 'free'` (indexed)
-- `stripeSessionId?` (sparse index), `stripePaymentIntentId?`, `emailSent: Boolean`
-- `createdAt`, `updatedAt`
-
-### `tickets`
-- `_id: String` (prefixed `tkt_`)
-- `code: String` (unique, indexed — format `GTH-XXXX-XXXXXXXX`)
-- `orderId`, `eventId` (indexed), `ownerId` (indexed), `ownerEmail` (indexed), `ownerName`
-- `buyerId`, `buyerName`, `buyerEmail`
-- `isGift: Boolean`, `giftedByName?`, `giftedByEmail?`, `giftMessage?`
-- `sessionLabel?`, `sessionDate?`, `sessionTime?`
-- `status: 'valid' | 'entered' | 'cancelled'` (indexed)
-- `enteredAt?`, `enteredByAdminId?`, `enteredByAdminName?`, `createdAt`
-
-### `chatmessages`
-- `_id: String` (prefixed `msg_`)
-- `eventId: String` (compound index with `createdAt`)
-- `senderId`, `senderName`, `senderAvatarUrl?`, `isAdmin: Boolean`, `text: String`, `createdAt: String`
-
----
-
-## WebSocket Event Documentation (Socket.IO)
-
-Authentication is required on the Socket.IO handshake via `auth.token` (JWT) or the `gathr_session` cookie.
-
-### Client → Server Events
-| Event | Payload | Access | Description |
-| :--- | :--- | :--- | :--- |
-| `chat:join` | `{ eventId: string }` | Entered attendee or Admin | Joins `event:<eventId>` room, triggers `chat:history` and `chat:presence`. |
-| `chat:leave` | `{ eventId: string }` | Joined user | Leaves room and broadcasts updated presence. |
-| `chat:message` | `{ eventId: string, text: string }` | Entered attendee or Admin | Persists message (max 2000 chars) and broadcasts to room. |
-| `chat:typing` | `{ eventId: string, isTyping: boolean }` | Joined user | Broadcasts typing state to other room members. |
-| `admin:watch` | `{ eventId: string }` | Event Admin | Subscribes to `admin:<eventId>` for live entry scan events. |
-
-### Server → Client Events
-| Event | Payload | Description |
-| :--- | :--- | :--- |
-| `chat:history` | `{ eventId, messages: ChatMessage[] }` | Latest 150 persisted messages sent on room join. |
-| `chat:message` | `ChatMessage` | Newly persisted chat message broadcast to room. |
-| `chat:presence` | `{ eventId, users: PresenceUser[] }` | Live list of connected attendees/admins in the room. |
-| `chat:typing` | `{ eventId, userId, name, isTyping }` | Typing indicator delta. |
-| `chat:attendee_entered` | `{ ownerName, enteredAt }` | Notifies the room when a new guest checks in. |
-| `chat:error` | `{ eventId?, error: string }` | Authorization or validation error message. |
-| `ticket:scanned` | `{ ticketId, code, ownerName, ownerEmail, enteredAt, enteredByAdminName }` | Sent to `admin:<eventId>` on successful door scan. |
-
----
-
-## Environment Variables
-
-See `.env.example` for the full template:
+## 🔑 Environment Variables
 
 ```env
-APP_URL="MY_APP_URL"
+APP_URL="http://localhost:3000"
 MONGODB_URI=""
 JWT_SECRET=""
 GOOGLE_CLIENT_ID=""
@@ -218,15 +255,274 @@ SMTP_PASS=""
 SMTP_FROM="Gathr <tickets@gathr.app>"
 ```
 
-### Google OAuth Callback URLs
-Register both callback paths in your Google Cloud OAuth 2.0 Web Client:
-- Development: `<APP_URL>/auth/callback`
-- Shared/Production: `<SHARED_APP_URL>/auth/callback`
+| Variable | Purpose |
+| :--- | :--- |
+| `APP_URL` | Public base URL of the app |
+| `MONGODB_URI` | MongoDB Atlas connection string |
+| `JWT_SECRET` | Signs session tokens. Use a long random value |
+| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Google sign-in |
+| `STRIPE_SECRET_KEY` | Stripe Checkout |
+| `STRIPE_WEBHOOK_SECRET` | Verifies Stripe webhook signatures |
+| `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` | Image and video hosting |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM` | Outgoing email |
 
-### Local Development
+> [!IMPORTANT]
+> Never commit your `.env` file or real credentials.
+
+<details>
+<summary><b>Google OAuth setup</b></summary>
+<br/>
+
+Register the callback path in your Google Cloud OAuth 2.0 Web Client for each environment:
+
+- Development: `<APP_URL>/auth/callback`
+- Shared or production: `<SHARED_APP_URL>/auth/callback`
+
+</details>
+
+<details>
+<summary><b>Testing Stripe webhooks locally</b></summary>
+<br/>
+
+With the [Stripe CLI](https://docs.stripe.com/stripe-cli) installed:
+
 ```bash
-npm install
-npm run dev      # Starts Express + Socket.IO + Vite on http://0.0.0.0:3000
-npm run build    # Builds production frontend bundle to dist/
-npm run lint     # Runs TypeScript type checks
+stripe listen --forward-to localhost:3000/api/stripe/webhook
 ```
+
+Copy the signing secret it prints into `STRIPE_WEBHOOK_SECRET`, then restart the server.
+
+</details>
+
+---
+
+## 📁 Project Structure
+
+Key paths:
+
+```text
+.
+├── server/
+│   └── db/
+│       └── mongoModels.ts     # Mongoose schemas
+├── data/
+│   └── gathr-store.json       # Local fallback data (when MongoDB is not set)
+├── uploads/                   # Local fallback media (when Cloudinary is not set)
+├── dist/                      # Production frontend build
+├── .env.example               # Environment template
+└── README.md
+```
+
+<!-- TODO: Expand this tree with your real frontend and server folders. -->
+
+---
+
+## 🔄 How It Works
+
+```mermaid
+sequenceDiagram
+  autonumber
+  actor A as Attendee
+  participant G as Gathr
+  participant S as Stripe
+  actor O as Organizer
+
+  O->>G: Publish event
+  A->>G: Discover event and check out
+  alt Paid order
+    G-->>A: Stripe Checkout URL
+    A->>S: Pay
+    S->>G: Signed webhook
+  else Free or 100% coupon
+    G->>G: Complete order immediately
+  end
+  G-->>A: Issue QR pass
+  O->>G: Scan pass at the door
+  G->>G: Mark ticket as entered
+  G-->>O: Live scan update to admins
+  G-->>A: Group chat unlocked
+```
+
+<details>
+<summary><b>System architecture</b></summary>
+<br/>
+
+```mermaid
+flowchart TB
+  subgraph Client["React + Vite Client"]
+    UI["Pages"]
+    QR["QR Generator and Scanner"]
+    ChatUI["Group Chat UI"]
+    Axios["Axios API Client"]
+    SockClient["Socket.IO Client"]
+  end
+
+  subgraph Server["Node.js + Express (Port 3000)"]
+    REST["REST API"]
+    OAuth["OAuth Callback"]
+    Webhook["Stripe Webhook"]
+    SockSrv["Socket.IO Server"]
+    OrderSvc["Order Fulfillment and Gift Email"]
+  end
+
+  subgraph External["Cloud Services"]
+    Mongo[("MongoDB Atlas")]
+    Stripe["Stripe"]
+    Cloud["Cloudinary"]
+    Google["Google OAuth"]
+    SMTP["SMTP Mailer"]
+  end
+
+  UI --> Axios --> REST
+  UI --> QR
+  ChatUI --> SockClient <--> SockSrv
+  REST --> Mongo
+  REST --> Stripe
+  REST --> Cloud
+  REST --> OrderSvc --> SMTP
+  Stripe --> Webhook --> OrderSvc
+  OAuth <--> Google
+  SockSrv --> Mongo
+```
+
+</details>
+
+---
+
+## 📡 API Reference
+
+Endpoints are under `/api`, except the OAuth callback at `/auth/callback`. Expand a section to explore.
+
+<details>
+<summary><b>Configuration, Authentication & Uploads</b></summary>
+<br/>
+
+| Method | Endpoint | Auth | Description |
+| :--- | :--- | :--- | :--- |
+| `GET` | `/api/config` | Public | Feature availability flags: `stripeEnabled`, `googleOAuthEnabled`, `cloudinaryEnabled`, `mongoEnabled`, `smtpEnabled` |
+| `POST` | `/api/auth/register` | Public | Create an account with `{ name, email, password }`; claims matching gifted tickets |
+| `POST` | `/api/auth/login` | Public | Sign in with `{ email, password }` |
+| `GET` | `/api/auth/me` | Optional | Restore session from Bearer token or `gathr_session` cookie |
+| `POST` | `/api/auth/logout` | Cookie / Origin | Clear the session cookie |
+| `GET` | `/api/auth/google/url` | Public | Get the Google authorization URL |
+| `GET` | `/auth/callback` | Public | Google OAuth callback |
+| `POST` | `/api/uploads` | Required | Multipart `file` upload: JPG, PNG, WebP, GIF, MP4, WebM, MOV, up to 40 MB |
+
+</details>
+
+<details>
+<summary><b>Events</b></summary>
+<br/>
+
+| Method | Endpoint | Auth | Description |
+| :--- | :--- | :--- | :--- |
+| `GET` | `/api/events` | Public | List and filter: `q`, `country`, `city`, `category`, `tab` (`all`, `trending`, `nearme`, `sponsored`), `lat`, `lng` |
+| `GET` | `/api/events/mine` | Required | Events you created or administer |
+| `GET` | `/api/events/:id` | Optional | Event detail; admins also see private fields |
+| `POST` | `/api/events` | Required | Create an event |
+| `PUT` | `/api/events/:id` | Admin | Update an event |
+| `DELETE` | `/api/events/:id` | Creator | Delete an event |
+| `POST` | `/api/events/:id/admins` | Admin | Add an admin by `{ email }` |
+| `DELETE` | `/api/events/:id/admins` | Creator | Remove an admin by `{ email }` |
+| `GET` | `/api/events/:id/buyers` | Admin | Orders, tickets, and summary |
+| `POST` | `/api/events/:id/validate-coupon` | Public | Validate `{ code, quantity }` |
+| `POST` | `/api/events/:id/scan` | Admin | Admit a ticket by `{ code }`; returns `409` on reuse |
+
+</details>
+
+<details>
+<summary><b>Orders, Payments, Tickets & Chat</b></summary>
+<br/>
+
+| Method | Endpoint | Auth | Description |
+| :--- | :--- | :--- | :--- |
+| `POST` | `/api/orders/checkout` | Required | Create a purchase or gift order |
+| `GET` | `/api/orders/verify` | Required | Verify by `session_id` or `order_id` |
+| `POST` | `/api/orders/:id/cancel` | Required | Cancel a pending order |
+| `POST` | `/api/stripe/webhook` | Stripe signature | Handles `checkout.session.completed`, `checkout.session.expired`, `payment_intent.payment_failed` |
+| `GET` | `/api/tickets/mine` | Required | Your tickets and sent gifts |
+| `GET` | `/api/chat/:eventId/messages` | Entered / Admin | Chat history |
+
+</details>
+
+<details>
+<summary><b>WebSocket events (Socket.IO)</b></summary>
+<br/>
+
+Authenticate the handshake with `auth.token` (JWT) or the `gathr_session` cookie.
+
+**Client → Server**
+
+| Event | Payload | Access |
+| :--- | :--- | :--- |
+| `chat:join` | `{ eventId }` | Entered attendee or admin |
+| `chat:leave` | `{ eventId }` | Joined user |
+| `chat:message` | `{ eventId, text }` (max 2000 characters) | Entered attendee or admin |
+| `chat:typing` | `{ eventId, isTyping }` | Joined user |
+| `admin:watch` | `{ eventId }` | Event admin |
+
+**Server → Client**
+
+| Event | Payload |
+| :--- | :--- |
+| `chat:history` | `{ eventId, messages }` (latest 150) |
+| `chat:message` | `ChatMessage` |
+| `chat:presence` | `{ eventId, users }` |
+| `chat:typing` | `{ eventId, userId, name, isTyping }` |
+| `chat:attendee_entered` | `{ ownerName, enteredAt }` |
+| `chat:error` | `{ eventId?, error }` |
+| `ticket:scanned` | `{ ticketId, code, ownerName, ownerEmail, enteredAt, enteredByAdminName }` |
+
+</details>
+
+<details>
+<summary><b>Database collections</b></summary>
+<br/>
+
+Defined in `server/db/mongoModels.ts`.
+
+| Collection | ID prefix | Holds |
+| :--- | :--- | :--- |
+| `users` | `usr_` | Profile, unique email, password hash or Google ID, provider |
+| `events` | `evt_` | Details, location, sessions, media, pricing, capacity, coupons, ticket style, admins |
+| `orders` | `ord_` | Buyer, gift details, amounts, Stripe IDs, status (`pending`, `paid`, `failed`, `canceled`, `free`) |
+| `tickets` | `tkt_` | Unique code (`GTH-XXXX-XXXXXXXX`), owner, session, status (`valid`, `entered`, `cancelled`), check-in record |
+| `chatmessages` | `msg_` | Event, sender, admin flag, text, timestamp |
+
+</details>
+
+---
+
+## 🤝 Contributing
+
+Contributions are welcome.
+
+1. Fork the repository
+2. Create a branch: `git checkout -b feature/your-feature`
+3. Run checks: `npm run lint && npm run build`
+4. Commit your changes: `git commit -m "Add your feature"`
+5. Push the branch and open a Pull Request
+
+## 📄 License
+
+`ADD_YOUR_LICENSE_HERE`
+
+---
+
+<div align="center">
+
+## 👤 Author
+
+**YOUR NAME**
+
+<a href="https://github.com/YOUR_USERNAME"><img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" /></a>
+<a href="https://www.linkedin.com/in/YOUR_LINKEDIN"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge" alt="LinkedIn" /></a>
+<a href="YOUR_PORTFOLIO_URL"><img src="https://img.shields.io/badge/Portfolio-ED4400?style=for-the-badge" alt="Portfolio" /></a>
+
+<br/><br/>
+
+If Gathr is useful to you, consider giving it a ⭐
+
+<a href="#top">Back to top ↑</a>
+
+</div>
