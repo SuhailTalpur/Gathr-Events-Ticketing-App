@@ -270,13 +270,10 @@ export function CreateEditEventPage({ eventId, navigate }: CreateEditEventPagePr
         Back
       </button>
 
-      <div className="mb-8">
+      <div className="mb-4">
         <h1 className="text-3xl font-bold tracking-tight text-[#0A0A0B] dark:text-[#FAFAFA]">
           {isEditing ? 'Edit Event' : 'Create Event'}
         </h1>
-        <p className="mt-1 text-sm text-neutral-600 dark:text-neutral-400">
-          Configure event details, media gallery, pricing, coupon codes, and a customized QR ticket pass.
-        </p>
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-8">

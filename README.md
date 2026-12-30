@@ -31,7 +31,7 @@
 
   <br/>
 
-  <img src="./public/assets/screenshots/discover.JPG" alt="Gathr Discover hero preview" width="92%" />
+  <img src="./public/assets/screenshots/demo.png" alt="Gathr Discover hero preview" width="92%" />
 
 </div>
 

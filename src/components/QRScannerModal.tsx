@@ -131,12 +131,9 @@ export function QRScannerPanel({ eventId, onAdmitted }: QRScannerPanelProps) {
       <div className="rounded-2xl border border-neutral-200 bg-neutral-50 p-5 dark:border-neutral-800 dark:bg-[#09090B]">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h3 className="text-base font-bold text-[#0A0A0B] dark:text-[#FAFAFA]">
+            <h3 className="text-lg font-bold text-[#0A0A0B] dark:text-[#FAFAFA]">
               Camera QR Scanner
             </h3>
-            <p className="text-xs text-neutral-500 dark:text-neutral-400">
-              Scanning a ticket immediately marks it as Entered to prevent reuse.
-            </p>
           </div>
           <button
             type="button"
@@ -148,7 +145,7 @@ export function QRScannerPanel({ eventId, onAdmitted }: QRScannerPanelProps) {
             }`}
           >
             <Camera className="h-4 w-4" />
-            {cameraActive ? 'Stop Camera' : 'Start Camera'}
+            {cameraActive ? 'Stop Scan' : 'Scan'}
           </button>
         </div>
 
@@ -166,7 +163,7 @@ export function QRScannerPanel({ eventId, onAdmitted }: QRScannerPanelProps) {
               Camera preview is off
             </p>
             <p className="mt-1 text-xs text-neutral-500">
-              Click Start Camera to scan attendee QR passes or verify by code below.
+              Click scan to scan attendee QR passes or verify by code below.
             </p>
           </div>
         )}
